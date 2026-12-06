@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Praja Yatri helps you find Telangana buses, view live bus locations, check stop arrivals and plan your journey.">
+  <meta property="og:title" content="Praja Yatri — Travel with a little more certainty">
+  <meta property="og:description" content="Find your bus, follow its live location and plan your next stop across Telangana.">
+  <meta property="og:type" content="website">
+  <title>Praja Yatri — Telangana bus travel, made clearer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #16202b;
+      --muted: #66717d;
+      --line: #e5e9ee;
+      --paper: #f7f8fa;
+      --white: #ffffff;
+      --orange: #f47735;
+      --orange-dark: #d95b1e;
+      --green: #16845d;
+      --navy: #132638;
+      --shadow: 0 18px 48px rgba(22,32,43,.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(22,32,43,.07);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 20px; }
+    .brandmark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+      background: var(--orange); color: #fff; box-shadow: 0 7px 18px rgba(244,119,53,.24);
+    }
+    .brandmark svg { width: 25px; height: 25px; }
+    .nav { display: flex; gap: 28px; align-items: center; color: #4f5c69; font-size: 14px; font-weight: 650; }
+    .nav a:hover { color: var(--orange-dark); }
+    .nav .nav-cta { padding: 10px 16px; border: 1px solid var(--line); background: #fff; border-radius: 999px; color: var(--ink); }
+    .hero { padding: 76px 0 68px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 54px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; border: 1px solid #f0d9ca;
+      background: #fff8f3; color: #a94c1d; border-radius: 999px; padding: 7px 13px;
+      font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .pulse { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 4px rgba(22,132,93,.12); }
+    h1 { font-size: clamp(42px, 5.5vw, 68px); line-height: 1.04; letter-spacing: -.065em; margin: 22px 0 18px; max-width: 650px; }
+    h1 span { color: var(--orange-dark); }
+    .hero-copy { max-width: 560px; color: var(--muted); font-size: 17px; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 18px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 21px; border-radius: 14px; font-weight: 800;
+      font-size: 14px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: var(--orange); box-shadow: 0 10px 22px rgba(244,119,53,.24); }
+    .button-primary:hover { background: var(--orange-dark); box-shadow: 0 13px 26px rgba(244,119,53,.28); }
+    .button-secondary { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+    .button svg { width: 18px; height: 18px; }
+    .micro { color: #818b96; font-size: 12px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+    .tag { border: 1px solid var(--line); background: rgba(255,255,255,.72); color: #586572; padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .visual { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .visual-glow {
+      position: absolute; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,119,53,.17), rgba(244,119,53,.03) 62%, transparent 70%);
+    }
+    .phone {
+      position: relative; width: 300px; border: 8px solid #1a2734; border-radius: 34px;
+      background: #fff; box-shadow: 0 28px 70px rgba(19,38,56,.22); padding: 15px 13px 18px;
+      transform: rotate(2deg);
+    }
+    .phone-top { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 800; padding: 0 4px 12px; }
+    .phone-title { font-size: 16px; font-weight: 850; letter-spacing: -.04em; }
+    .phone-sub { font-size: 10px; color: #84909b; margin-top: 2px; }
+    .map-demo { height: 206px; border-radius: 17px; margin-top: 12px; overflow: hidden; background: #eef2ee; position: relative; }
+    .map-demo svg { width: 100%; height: 100%; display: block; }
+    .bus-chip {
+      position: absolute; left: 12px; bottom: 12px; background: #fff; border: 1px solid #e5e9ee;
+      box-shadow: 0 6px 16px rgba(22,32,43,.1); border-radius: 12px; padding: 9px 11px;
+      display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 800;
+    }
+    .bus-chip b { color: var(--green); font-size: 9px; }
+    .mini-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .mini-card { background: #f6f8fa; border-radius: 11px; padding: 9px 10px; }
+    .mini-card small { display: block; color: #88939e; font-size: 9px; font-weight: 700; }
+    .mini-card strong { display: block; font-size: 12px; margin-top: 2px; }
+    .phone-note { text-align: center; font-size: 9px; color: #8b949d; padding-top: 10px; }
+    .float-pill {
+      position: absolute; right: 2px; bottom: 35px; background: #fff; border: 1px solid var(--line);
+      box-shadow: var(--shadow); border-radius: 15px; padding: 12px 15px; font-size: 12px; font-weight: 800;
+      transform: rotate(-3deg);
+    }
+    .float-pill span { display: block; color: var(--green); font-size: 10px; margin-top: 2px; }
+    .trust-row { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.56); }
+    .trust-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; color: #596673; font-size: 13px; font-weight: 750; }
+    .trust-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--orange-dark); }
+    .section { padding: 80px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 38px; text-align: center; }
+    .kicker { color: var(--orange-dark); font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.12; letter-spacing: -.05em; margin: 12px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .feature {
+      background: #fff; border: 1px solid var(--line); border-radius: 19px; padding: 23px;
+      min-height: 205px; box-shadow: 0 6px 24px rgba(22,32,43,.025);
+    }
+    .feature-icon {
+      width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px;
+      color: var(--orange-dark); background: #fff2e9; margin-bottom: 18px;
+    }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature h3 { font-size: 16px; margin: 0 0 7px; letter-spacing: -.02em; }
+    .feature p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+    .how { background: var(--navy); color: #fff; }
+    .how .section-head p { color: #b7c3cc; }
+    .how .kicker { color: #ffad7e; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .step { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); padding: 24px; border-radius: 18px; }
+    .step-number { color: #ffb17f; font-size: 12px; font-weight: 900; letter-spacing: .12em; }
+    .step h3 { margin: 10px 0 7px; font-size: 17px; }
+    .step p { color: #b7c3cc; font-size: 13px; margin: 0; }
+    .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .data-card { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 27px; }
+    .data-card h3 { margin: 0 0 10px; font-size: 18px; }
+    .data-card p { color: var(--muted); font-size: 14px; margin: 0; }
+    .data-card ul { padding-left: 18px; color: var(--muted); font-size: 13px; margin: 15px 0 0; }
+    .data-card li { padding: 4px 0; }
+    .notice {
+      background: #fff8f2; border: 1px solid #f3ddce; border-radius: 16px; padding: 15px 17px;
+      color: #79482f; font-size: 13px; margin-top: 18px;
+    }
+    .faq { max-width: 800px; margin: 0 auto; }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 17px 19px; margin: 10px 0; }
+    summary { cursor: pointer; font-size: 14px; font-weight: 800; }
+    details p { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+    .closing { padding: 0 0 80px; }
+    .closing-card {
+      background: linear-gradient(115deg, #182d40, #243d50); color: #fff; border-radius: 25px;
+      padding: 42px; display: flex; align-items: center; justify-content: space-between; gap: 25px;
+      box-shadow: var(--shadow);
+    }
+    .closing-card h2 { margin-top: 0; max-width: 550px; }
+    .closing-card p { margin: 0; color: #c0cbd3; font-size: 14px; }
+    .closing-card .button-secondary { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); color: #fff; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 38px; color: #7b8792; font-size: 11px; }
+    .footer-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; color: #53606c; font-size: 12px; font-weight: 750; }
+    .footer-links { display: flex; gap: 17px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--orange-dark); }
+    .mobile-download { display: none; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding-top: 54px; }
+      .visual { min-height: 365px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .trust-inner { justify-content: center; padding: 15px 0; }
+      .trust-item { width: calc(50% - 12px); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 28px, 520px); }
+      .topbar { height: 66px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav { gap: 0; }
+      .nav .nav-cta { padding: 8px 12px; font-size: 12px; }
+      .brand { font-size: 18px; }
+      .hero { padding: 42px 0 48px; }
+      h1 { font-size: 44px; }
+      .hero-copy { font-size: 15px; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; }
+      .visual { min-height: 345px; }
+      .phone { width: 270px; }
+      .float-pill { right: -4px; bottom: 17px; }
+      .section { padding: 62px 0; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .trust-item { width: 100%; justify-content: flex-start; }
+      .data-grid { grid-template-columns: 1fr; }
+      .closing { padding-bottom: 55px; }
+      .closing-card { display: block; padding: 28px 22px; }
+      .closing-actions { display: grid; gap: 10px; margin-top: 22px; }
+      .mobile-download {
+        display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(247,248,250,.94);
+        border-top: 1px solid var(--line); backdrop-filter: blur(12px);
+      }
+      .mobile-download .button { min-height: 48px; }
+      body { padding-bottom: 76px; }
+      footer { padding-bottom: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Praja Yatri home">
+      <span class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5h14M7 17.5V8.2A2.2 2.2 0 0 1 9.2 6h5.6A2.2 2.2 0 0 1 17 8.2v9.3M7 11h10M9 17.5v1.2m6-1.2v1.2M9 14.2h.01M15 14.2h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 6V4.8h7V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      Praja Yatri
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQs</a>
+      <a class="nav-cta" href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">Star on GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Made for everyday journeys in Telangana</div>
+          <h1>Know your bus.<br><span>Travel with clarity.</span></h1>
+          <p class="hero-copy">Find buses, follow available live locations, check stop arrivals and plan your next journey — all in one simple Android app.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/app-debug.apk">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Praja Yatri
+            </a>
+            <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.65-1.23-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.22 3.6 1.69.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.14 3.05-1.14.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.34.75 1 .75 2.02V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              Star on GitHub
+            </a>
+          </div>
+          <div class="micro">Latest public release: <strong>v0.2.67</strong> · Android 8.0 and above · Approx. 52 MB</div>
+          <div class="hero-tags">
+            <span class="tag">English + తెలుగు</span>
+            <span class="tag">Live bus map</span>
+            <span class="tag">Routes &amp; stops</span>
+            <span class="tag">Journey planner</span>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Illustration of a bus map on a phone">
+          <div class="visual-glow"></div>
+          <div class="phone">
+            <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
+            <div class="phone-title">Your bus, in view.</div>
+            <div class="phone-sub">A clearer way to plan your ride</div>
+            <div class="map-demo">
+              <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="300" height="220" fill="#eef2ee"/>
+                <path d="M-15 47 72 70 137 45 215 66 323 25M-12 165 75 141 144 177 226 145 310 171M30-12 54 69 32 137 62 235M169-15 154 54 184 115 161 230M265-10 239 66 267 131 245 235" stroke="#d9e2dc" stroke-width="13" fill="none"/>
+                <path d="M-10 113 60 100 113 119 164 93 220 113 313 92" stroke="#fff" stroke-width="8" fill="none"/>
+                <path d="M30 178 78 153 112 126 162 104 211 87 260 48" stroke="#f47735" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0" fill="none"/>
+                <path d="M30 178 78 153 112 126 162 104 211 87 260 48" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 7" fill="none"/>
+                <circle cx="30" cy="178" r="7" fill="#fff" stroke="#f47735" stroke-width="3"/>
+                <circle cx="112" cy="126" r="7" fill="#fff" stroke="#f47735" stroke-width="3"/>
+                <circle cx="211" cy="87" r="7" fill="#fff" stroke="#f47735" stroke-width="3"/>
+                <g transform="translate(150 102)"><circle r="19" fill="#16845d" opacity=".14"/><circle r="11" fill="#16845d" stroke="#fff" stroke-width="3"/><path d="M-5-3h10v7H-5zM-3-6h6v3h-6z" fill="#fff"/></g>
+                <g fill="#93a49a"><circle cx="80" cy="32" r="3"/><circle cx="230" cy="190" r="3"/><circle cx="280" cy="128" r="3"/><circle cx="90" cy="198" r="3"/></g>
+              </svg>
+              <div class="bus-chip">● <span>Bus location</span><b>LIVE FEED</b></div>
+            </div>
+            <div class="mini-info">
+              <div class="mini-card"><small>STOP ARRIVALS</small><strong>View predictions</strong></div>
+              <div class="mini-card"><small>YOUR JOURNEY</small><strong>Plan a route</strong></div>
+            </div>
+            <div class="phone-note">Illustrative app preview · actual data varies</div>
+          </div>
+          <div class="float-pill">Telugu + English<span>Choose your language</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-row">
+      <div class="wrap trust-inner">
+        <div class="trust-item"><span class="trust-icon">⌖</span> Live vehicle locations</div>
+        <div class="trust-item"><span class="trust-icon">◷</span> Stop arrivals &amp; timetables</div>
+        <div class="trust-item"><span class="trust-icon">↗</span> Plan your journey</div>
+        <div class="trust-item"><span class="trust-icon">తెలు</span> Telugu &amp; English</div>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Everything a passenger needs</div>
+          <h2>Less guessing. Better journeys.</h2>
+          <p>Useful travel information, brought together in one place — without filling your screen with things you don’t need.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20V6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 4 0 13.5M15 6.5V20" stroke="currentColor" stroke-width="1.7"/></svg></div>
+            <h3>Live bus tracking</h3>
+            <p>See buses on a map with their direction and available vehicle details. Check when the location was last updated.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Find buses, routes &amp; stops</h3>
+            <p>Search using a bus number, route or stop name, then open the matching service or stop information.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V7.5L12 4l7 3.5V19H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h8M8 14.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Stop arrival board</h3>
+            <p>Check available live arrival predictions and see published scheduled departures separately.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Journey planner</h3>
+            <p>Explore ways to travel between your starting point and destination using the available bus network.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <h3>Favourites &amp; reminders</h3>
+            <p>Save useful routes and stops, set optional arrival alerts and use get-off reminders for your journey.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h16M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 3v4m8 3v4m-5 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Made for more passengers</h3>
+            <p>Switch between Telugu and English, with clearer labels and accessibility-aware travel information where available.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Simple to get started</div>
+          <h2>From search to your next stop.</h2>
+          <p>Open the app, find the service you need and use the information available for your trip.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number">01 / FIND</div><h3>Search your bus or stop</h3><p>Enter a bus number, route or stop name to find matching information.</p></article>
+          <article class="step"><div class="step-number">02 / CHECK</div><h3>See the map and arrivals</h3><p>Open a bus or stop to view its available location, arrival predictions or published timetable.</p></article>
+          <article class="step"><div class="step-number">03 / GO</div><h3>Save and stay informed</h3><p>Keep favourites handy and enable optional alerts or get-off reminders for your journey.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Useful to know</div>
+          <h2>Live information, clearly labelled.</h2>
+          <p>We would rather show an honest gap than display a made-up arrival time.</p>
+        </div>
+        <div class="data-grid">
+          <article class="data-card">
+            <h3>Live data depends on the bus feed</h3>
+            <p>Vehicle locations and arrival predictions appear when the public TGSRTC data feed provides them. Updates may be delayed, and some buses or trips may not appear.</p>
+            <ul>
+              <li>Check the last-updated time shown in the app.</li>
+              <li>Live predictions can change during a journey.</li>
+              <li>A missing live ETA does not mean the bus is cancelled.</li>
+            </ul>
+          </article>
+          <article class="data-card">
+            <h3>Schedules are not live predictions</h3>
+            <p>Published timetable information is useful when a live prediction is unavailable. Praja Yatri keeps those two types of information separate so you can tell what you are looking at.</p>
+            <ul>
+              <li>Use live arrivals when the feed has a current prediction.</li>
+              <li>Use scheduled departures as a timetable reference.</li>
+              <li>Allow extra time for service and traffic conditions.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="notice"><strong>Travel note:</strong> Live positions are based on the upstream feed, which may refresh around once a minute. Praja Yatri is an independent passenger companion, not an official TGSRTC app. For urgent or authoritative service updates, verify with TGSRTC.</div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Quick answers</div>
+          <h2>Before you travel.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Does Praja Yatri show every bus live?</summary><p>No. It can show buses for which the public real-time feed provides a vehicle position. Coverage and freshness depend on the upstream data source.</p></details>
+          <details><summary>Are arrival times guaranteed?</summary><p>No. Live arrival information is a prediction, not a guarantee. When a live prediction is unavailable, the app can show a separately labelled published timetable instead.</p></details>
+          <details><summary>Can I use the app in Telugu?</summary><p>Yes. Praja Yatri supports Telugu and English. You can switch the language inside the app.</p></details>
+          <details><summary>How do I install the APK?</summary><p>Download the APK, open it from your phone’s Downloads, allow your browser or file manager to install apps from this source if Android asks, then review and confirm the installation.</p></details>
+          <details><summary>Why does Android ask me to allow installation?</summary><p>Praja Yatri is distributed directly as an Android APK. Android requires you to approve installation from the app you used to download it. Only install updates from this page or the linked release page.</p></details>
+          <details><summary>Is this the official TGSRTC application?</summary><p>No. Praja Yatri is an independent, unofficial passenger companion and is not affiliated with or endorsed by TGSRTC or the Government of Telangana.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div class="closing-card">
+          <div>
+            <div class="kicker">Praja Yatri for Android</div>
+            <h2>Your next bus journey starts with better information.</h2>
+            <p>Download the latest public version and keep useful travel information close.</p>
+          </div>
+          <div class="closing-actions">
+            <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/app-debug.apk">Download APK ↗</a>
+            <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases" target="_blank" rel="noopener">All versions &amp; updates</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <span>Praja Yatri · Travel information for Telangana</span>
+        <div class="footer-links">
+          <a href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://api.reclaim.city/docs/" target="_blank" rel="noopener">Transit data information</a>
+        </div>
+      </div>
+      <p>Transit data: TGSRTC / Open Data Telangana and reclaim.city. MapLibre and map-data providers have their own attribution. Live data can be delayed or unavailable; verify important journey information before travelling.</p>
+      <p>Praja Yatri is an independent, unofficial app. It is not an official TGSRTC or Government of Telangana service.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-download">
+    <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/app-debug.apk">Download Praja Yatri · v0.2.67</a>
+  </div>
+</body>
+</html>
