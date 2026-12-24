@@ -163,12 +163,37 @@
     .footer-links { display: flex; gap: 17px; flex-wrap: wrap; }
     .footer-links a:hover { color: var(--orange-dark); }
     .mobile-download { display: none; }
+    .release-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+      box-shadow: 0 6px 24px rgba(22,32,43,.03);
+    }
+    .release-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+    .release-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 13px; padding: 13px 14px; }
+    .release-stat small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .release-stat strong { display: block; font-size: 15px; margin-top: 3px; word-break: break-word; }
+    .checksum-row {
+      display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 13px; margin-top: 10px; flex-wrap: wrap;
+    }
+    .checksum-row code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--ink); word-break: break-all; flex: 1; }
+    .copy-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 9px;
+      padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .prev-releases { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .prev-releases li {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--line); padding-top: 9px; font-size: 13px; flex-wrap: wrap;
+    }
+    .prev-releases a { color: var(--orange-dark); font-weight: 700; }
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
       .hero { padding-top: 54px; }
       .visual { min-height: 365px; }
       .features { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr; }
+      .release-meta-grid { grid-template-columns: repeat(2, 1fr); }
       .trust-inner { justify-content: center; padding: 15px 0; }
       .trust-item { width: calc(50% - 12px); }
     }
@@ -190,6 +215,7 @@
       .section { padding: 62px 0; }
       .features { grid-template-columns: 1fr; }
       .feature { min-height: auto; }
+      .release-meta-grid { grid-template-columns: 1fr; }
       .trust-item { width: 100%; justify-content: flex-start; }
       .data-grid { grid-template-columns: 1fr; }
       .closing { padding-bottom: 55px; }
@@ -220,9 +246,10 @@
     </a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#features">Features</a>
-      <a href="#how">How it works</a>
+      <a href="#releases">Releases</a>
+      <a href="#privacy">Privacy</a>
       <a href="#faq">FAQs</a>
-      <a class="nav-cta" href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">Star on GitHub ↗</a>
+      <a class="nav-cta" href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
@@ -230,20 +257,20 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow"><span class="pulse"></span> Made for everyday journeys in Telangana</div>
+          <div class="eyebrow"><span class="pulse"></span> Your City. Your Bus. Your Journey.</div>
           <h1>Know your bus.<br><span>Travel with clarity.</span></h1>
-          <p class="hero-copy">Find buses, follow available live locations, check stop arrivals and plan your next journey — all in one simple Android app.</p>
+          <p class="hero-copy">Find buses, follow available live locations, check stop arrivals and plan your next journey across Telangana — all in one simple Android app.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/app-debug.apk" data-latest-apk>
+            <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/PrajaYatri-0.2.190.apk" data-latest-apk>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="hero-download-label">Download Praja Yatri</span>
+              <span id="hero-download-label">Download Praja Yatri · v0.2.190</span>
             </a>
-            <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">
+            <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.65-1.23-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.22 3.6 1.69.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.14 3.05-1.14.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.34.75 1 .75 2.02V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-              Star on GitHub
+              Release Notes &amp; Integrity
             </a>
           </div>
-          <div class="micro" aria-live="polite">Latest public release: <strong id="latest-version">v0.2.100</strong> · Android 8.0 and above · <span id="latest-apk-meta">Checking GitHub release…</span></div>
+          <div class="micro" aria-live="polite">Latest public release: <strong id="latest-version">v0.2.190</strong> · Android 8.0+ (API 26) · <span id="latest-apk-meta">50.7 MB · checking GitHub…</span></div>
           <div class="hero-tags">
             <span class="tag">English + తెలుగు</span>
             <span class="tag">Live bus map</span>
@@ -381,6 +408,67 @@
       </div>
     </section>
 
+    <section class="section" id="releases">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Verified distribution</div>
+          <h2>Current release &amp; integrity</h2>
+          <p>Every public APK is HTTPS-served, signed with the same persistent certificate, and verified against its published SHA-256 digest before installation.</p>
+        </div>
+        <div class="release-panel">
+          <div class="release-meta-grid">
+            <div class="release-stat"><small>Current version</small><strong id="detail-version">v0.2.190</strong></div>
+            <div class="release-stat"><small>APK size</small><strong id="detail-size">50.7 MB</strong></div>
+            <div class="release-stat"><small>Minimum Android</small><strong>Android 8.0+ (API 26)</strong></div>
+            <div class="release-stat"><small>Package ID</small><strong>city.nsd.telanganabustracker.debug</strong></div>
+          </div>
+          <p style="margin:6px 0 4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;">SHA-256 Checksum</p>
+          <div class="checksum-row">
+            <code id="detail-sha256">d59c84128316015347d96bd4ae307ab913e370b6063155d617c3d9f47f9d1ab2</code>
+            <button class="copy-btn" type="button" id="copy-sha-btn">Copy</button>
+          </div>
+          <p style="margin:16px 0 4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;">Release Notes</p>
+          <p id="detail-notes" style="margin:0;color:var(--muted);font-size:14px;">Fixes false STALE live-bus states caused by the old 45-second GPS cutoff. Uses a 90-second LIVE threshold matching TGSRTC's roughly 60-second fix cadence. Bus marker interpolation supports normal 60-second intervals between successive real GPS fixes.</p>
+          <p style="margin:18px 0 4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;">OTA Update Manifest</p>
+          <p style="margin:0;font-size:13px;"><a style="color:var(--orange-dark);font-weight:700;" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/latest.json" target="_blank" rel="noopener">https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/latest.json ↗</a></p>
+          <p style="margin:18px 0 4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;">Previous Releases</p>
+          <ul class="prev-releases" id="prev-releases-list">
+            <li><span>Loading release history…</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" style="padding-top:10px;">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Privacy &amp; support</div>
+          <h2>Built to stay on your device.</h2>
+          <p>No account required, no tracking ads, and no personal data sent to Praja Yatri servers.</p>
+        </div>
+        <div class="data-grid">
+          <article class="data-card">
+            <h3>Privacy summary</h3>
+            <ul>
+              <li>Favourites, saved places, recent searches, and alert settings stay in local app storage on your phone.</li>
+              <li>Location permission is optional and used only for nearby stops, map centering, and opt-in get-off reminders.</li>
+              <li>Notification permission is optional and used only for arrival alerts or destination reminders you turn on.</li>
+              <li>App update checks fetch only the public HTTPS release manifest and APK checksum.</li>
+            </ul>
+          </article>
+          <article class="data-card">
+            <h3>How to install &amp; get help</h3>
+            <ul>
+              <li>Tap <strong>Download Praja Yatri</strong> to fetch the latest signed APK.</li>
+              <li>Open the downloaded APK from your Downloads folder and allow installs from that source if Android asks.</li>
+              <li>Future updates install directly over your existing app and keep your saved places and preferences intact.</li>
+              <li>Report bugs or request support on <a style="color:var(--orange-dark);font-weight:700;" href="https://github.com/nsd999/TelanganaBusTracker-Updates/issues" target="_blank" rel="noopener">GitHub Issues ↗</a>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="wrap">
         <div class="section-head">
@@ -407,7 +495,7 @@
             <p>Download the latest public version and keep useful travel information close.</p>
           </div>
           <div class="closing-actions">
-            <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/app-debug.apk" data-latest-apk><span id="closing-download-label">Download APK ↗</span></a>
+            <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/PrajaYatri-0.2.190.apk" data-latest-apk><span id="closing-download-label">Download APK · v0.2.190 ↗</span></a>
             <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases" target="_blank" rel="noopener">All versions &amp; updates</a>
           </div>
         </div>
@@ -420,39 +508,67 @@
       <div class="footer-top">
         <span>Praja Yatri · Travel information for Telangana</span>
         <div class="footer-links">
+          <a href="#releases">Releases</a>
+          <a href="#privacy">Privacy</a>
+          <a href="https://github.com/nsd999/TelanganaBusTracker-Updates/issues" target="_blank" rel="noopener">Support</a>
           <a href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases" target="_blank" rel="noopener">Releases</a>
         </div>
       </div>
-      <p>Transit data: TGSRTC / Open Data Telangana and reclaim.city. MapLibre and map-data providers have their own attribution. Live data can be delayed or unavailable; verify important journey information before travelling.</p>
+      <p>Transit data: TGSRTC / Open Data Telangana and reclaim.city (ODbL 1.0 where applicable). MapLibre and map-data providers have their own attribution. Live data can be delayed or unavailable; verify important journey information before travelling.</p>
       <p>Praja Yatri is an independent, unofficial app. It is not an official TGSRTC or Government of Telangana service.</p>
     </div>
   </footer>
 
   <div class="mobile-download">
-    <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/app-debug.apk" data-latest-apk><span id="mobile-download-label">Download Praja Yatri · v0.2.100</span></a>
+    <a class="button button-primary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases/latest/download/PrajaYatri-0.2.190.apk" data-latest-apk><span id="mobile-download-label">Download Praja Yatri · v0.2.190</span></a>
   </div>
 
   <script>
-    // Always resolve the version and APK asset from the GitHub release itself.
-    // Older releases may still use app-debug.apk; new releases use PrajaYatri-<version>.apk.
     (function () {
-      const releaseApi = "https://api.github.com/repos/nsd999/TelanganaBusTracker-Updates/releases/latest";
+      const releasesApi = "https://api.github.com/repos/nsd999/TelanganaBusTracker-Updates/releases?per_page=8";
       const downloadLinks = document.querySelectorAll("[data-latest-apk]");
       const versionNode = document.getElementById("latest-version");
       const metaNode = document.getElementById("latest-apk-meta");
+      const shaNode = document.getElementById("detail-sha256");
+      const copyBtn = document.getElementById("copy-sha-btn");
+      const prevList = document.getElementById("prev-releases-list");
+
+      if (copyBtn && shaNode) {
+        copyBtn.addEventListener("click", function () {
+          const text = shaNode.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = "Copied";
+              setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+            }).catch(function () {});
+          }
+        });
+      }
 
       function formatSize(bytes) {
         if (!Number.isFinite(bytes) || bytes <= 0) return "APK size unavailable";
         return (bytes / (1024 * 1024)).toFixed(1) + " MB";
       }
 
-      function label(id, value) {
+      function setText(id, value) {
         const node = document.getElementById(id);
         if (node) node.textContent = value;
       }
 
-      fetch(releaseApi, {
+      function pickApk(release) {
+        const tag = String(release.tag_name || "").trim();
+        const version = tag.replace(/^v/i, "");
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        const namedApk = assets.find(function (asset) {
+          return asset.name === "PrajaYatri-" + version + ".apk";
+        });
+        const legacyApk = assets.find(function (asset) {
+          return asset.name === "app-debug.apk";
+        });
+        return { apk: namedApk || legacyApk, isNamed: Boolean(namedApk), version: version, tag: tag };
+      }
+
+      fetch(releasesApi, {
         method: "GET",
         headers: { "Accept": "application/vnd.github+json" },
         cache: "no-store"
@@ -461,39 +577,78 @@
           if (!response.ok) throw new Error("GitHub release API returned HTTP " + response.status);
           return response.json();
         })
-        .then(function (release) {
-          const tag = String(release.tag_name || "").trim();
-          const version = tag.replace(/^v/i, "");
-          if (!version) throw new Error("Latest release has no version tag");
-
-          const assets = Array.isArray(release.assets) ? release.assets : [];
-          const namedApk = assets.find(function (asset) {
-            return asset.name === "PrajaYatri-" + version + ".apk";
+        .then(function (releases) {
+          const published = (Array.isArray(releases) ? releases : []).filter(function (r) {
+            return r && !r.draft && !r.prerelease;
           });
-          const legacyApk = assets.find(function (asset) {
-            return asset.name === "app-debug.apk";
-          });
-          const apk = namedApk || legacyApk;
-          if (!apk || !apk.browser_download_url) {
+          if (!published.length) throw new Error("No published releases found");
+          const latest = published[0];
+          const picked = pickApk(latest);
+          if (!picked.apk || !picked.apk.browser_download_url) {
             throw new Error("Latest release does not contain a Praja Yatri APK");
           }
 
           downloadLinks.forEach(function (link) {
-            link.href = apk.browser_download_url;
-            link.setAttribute("download", apk.name);
-            link.setAttribute("aria-label", "Download Praja Yatri version " + version);
+            link.href = picked.apk.browser_download_url;
+            link.setAttribute("download", picked.apk.name);
+            link.setAttribute("aria-label", "Download Praja Yatri version " + picked.version);
           });
 
-          if (versionNode) versionNode.textContent = tag;
-          const legacyNote = namedApk ? "" : " · legacy asset filename";
-          if (metaNode) metaNode.textContent = formatSize(Number(apk.size)) + legacyNote;
-          label("hero-download-label", "Download Praja Yatri · " + tag);
-          label("closing-download-label", "Download APK · " + tag + " ↗");
-          label("mobile-download-label", "Download Praja Yatri · " + tag);
+          const sizeStr = formatSize(Number(picked.apk.size));
+          if (versionNode) versionNode.textContent = picked.tag;
+          if (metaNode) metaNode.textContent = sizeStr + (picked.isNamed ? "" : " · legacy asset filename");
+          setText("detail-version", picked.tag);
+          setText("detail-size", sizeStr);
+          setText("hero-download-label", "Download Praja Yatri · " + picked.tag);
+          setText("closing-download-label", "Download APK · " + picked.tag + " ↗");
+          setText("mobile-download-label", "Download Praja Yatri · " + picked.tag);
+
+          const digestRaw = String(picked.apk.digest || "");
+          if (digestRaw.startsWith("sha256:") && shaNode) {
+            shaNode.textContent = digestRaw.slice("sha256:".length);
+          }
+
+          const manifestAsset = (latest.assets || []).find(function (a) { return a.name === "latest.json"; });
+          if (manifestAsset && manifestAsset.browser_download_url) {
+            fetch(manifestAsset.browser_download_url, { cache: "no-store" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (m) {
+                if (!m) return;
+                if (m.sha256 && shaNode) shaNode.textContent = String(m.sha256);
+                if (m.releaseNotes) setText("detail-notes", String(m.releaseNotes));
+              })
+              .catch(function () {});
+          } else if (latest.body) {
+            setText("detail-notes", String(latest.body).split("\n")[0]);
+          }
+
+          if (prevList) {
+            prevList.innerHTML = "";
+            published.slice(1, 6).forEach(function (rel) {
+              const item = pickApk(rel);
+              if (!item.apk) return;
+              const li = document.createElement("li");
+              const info = document.createElement("span");
+              const publishedDate = rel.published_at ? new Date(rel.published_at).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" }) : "";
+              info.textContent = item.tag + (publishedDate ? " · " + publishedDate : "") + " · " + formatSize(Number(item.apk.size));
+              const link = document.createElement("a");
+              link.href = item.apk.browser_download_url;
+              link.textContent = "Download APK ↗";
+              link.setAttribute("rel", "noopener");
+              li.appendChild(info);
+              li.appendChild(link);
+              prevList.appendChild(li);
+            });
+            if (!prevList.children.length) {
+              const li = document.createElement("li");
+              li.textContent = "No earlier published releases listed.";
+              prevList.appendChild(li);
+            }
+          }
         })
         .catch(function (error) {
           console.error("Could not resolve latest Praja Yatri release:", error);
-          if (metaNode) metaNode.textContent = "Could not check GitHub right now · open All versions";
+          if (metaNode) metaNode.textContent = "Could not check GitHub right now · open Releases";
         });
     })();
   </script>
