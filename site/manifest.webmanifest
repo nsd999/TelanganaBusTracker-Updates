@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "PrajaYatri",
+  "short_name": "PrajaYatri",
+  "description": "Your city. Your bus. Your journey.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071a38",
+  "theme_color": "#071a38",
+  "icons": [
+    {
+      "src": "/assets/prajayatri-favicon-full.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
