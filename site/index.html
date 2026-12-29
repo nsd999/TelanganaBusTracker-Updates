@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#071a38">
+  <meta name="application-name" content="PrajaYatri">
+  <link rel="icon" type="image/svg+xml" href="/assets/prajayatri-brand.svg">
+  <link rel="shortcut icon" href="/assets/prajayatri-brand.svg">
+  <link rel="apple-touch-icon" href="/assets/prajayatri-brand.svg">
+  <meta property="og:image" content="https://prajayatri.pages.dev/assets/prajayatri-brand.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://prajayatri.pages.dev/assets/prajayatri-brand.svg">
   <meta name="description" content="Praja Yatri helps you find Telangana buses, view live bus locations, check stop arrivals and plan your journey.">
   <meta property="og:title" content="Praja Yatri — Travel with a little more certainty">
   <meta property="og:description" content="Find your bus, follow its live location and plan your next stop across Telangana.">
@@ -42,10 +49,11 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 20px; }
     .brandmark {
-      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
-      background: var(--orange); color: #fff; box-shadow: 0 7px 18px rgba(244,119,53,.24);
+      display: block; flex: 0 0 48px; width: 48px; height: 48px; overflow: hidden;
+      border-radius: 14px; background: #071a38;
+      box-shadow: 0 7px 18px rgba(7,26,56,.18);
     }
-    .brandmark svg { width: 25px; height: 25px; }
+    .brandmark img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .nav { display: flex; gap: 28px; align-items: center; color: #4f5c69; font-size: 14px; font-weight: 650; }
     .nav a:hover { color: var(--orange-dark); }
     .nav .nav-cta { padding: 10px 16px; border: 1px solid var(--line); background: #fff; border-radius: 999px; color: var(--ink); }
@@ -240,7 +248,7 @@
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="Praja Yatri home">
       <span class="brandmark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5h14M7 17.5V8.2A2.2 2.2 0 0 1 9.2 6h5.6A2.2 2.2 0 0 1 17 8.2v9.3M7 11h10M9 17.5v1.2m6-1.2v1.2M9 14.2h.01M15 14.2h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 6V4.8h7V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <img src="/assets/prajayatri-brand.svg" alt="" width="48" height="48" fetchpriority="high">
       </span>
       Praja Yatri
     </a>
@@ -268,6 +276,10 @@
             <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates/releases" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.65-1.23-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.22 3.6 1.69.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.14 3.05-1.14.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.34.75 1 .75 2.02V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
               Release Notes &amp; Integrity
+            </a>
+            <a class="button button-secondary" href="https://github.com/nsd999/TelanganaBusTracker-Updates" target="_blank" rel="noopener" aria-label="Star PrajaYatri on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.16l-5.63 2.97 1.08-6.28L2.9 9.4l6.3-.9L12 2.8Z"/></svg>
+              Star on GitHub
             </a>
           </div>
           <div class="micro" aria-live="polite">Latest public release: <strong id="latest-version">v0.2.215</strong> · Android 8.0+ (API 26) · <span id="latest-apk-meta">50.7 MB · checking GitHub…</span></div>
